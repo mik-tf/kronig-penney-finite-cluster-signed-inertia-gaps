@@ -1,0 +1,33 @@
+{
+  "title": "Signed finite-cluster inertia theorem for defect eigenvalues in every positive spectral gap of the one-dimensional Kronig-Penney comb",
+  "version": "1.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/mik-tf/kronig-penney-finite-cluster-signed-inertia-gaps",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "description": "<p>We establish an exact spectral-counting theorem for the one-dimensional repulsive Kronig-Penney operator perturbed by any finite ordered integer cluster of K signed delta defects in every positive spectral gap m &gt;= 1. Exact sine-interpolation and staggered conjugation reduce the gap eigenvalue equation to a K x K positive-definite Kac-Murdock-Szego resolvent matrix whose inverse is explicitly tridiagonal and strictly decreasing in Loewner order across the open gap. At the upper band edge, the inverse resolvent converges to c_m L, where L is the weighted path Laplacian with edge conductances 1/(n_{i+1}-n_i) and c_m = (k_high^{(m)})^2/alpha + alpha/4. Every gap eigenvalue is simple and the exact count equals the negative inertia n_-(diag(beta) + c_m L). As applications, we obtain an exact K = 2 parity-swapping law with reflection parity (-1)^{md} and a high-gap survival dichotomy showing that zero-sum dipoles trap at least one bound state in every gap whereas strictly positive-sum clusters become empty above an explicit gap threshold. All finite-dimensional algebraic cores, limits, K = 2 classifications, and survival thresholds are formally verified in Lean 4 and cross-checked by a zero-libm Q96.96 fixed-point C99 interval certifier and 50-digit mpmath root counting.</p>",
+  "creators": [
+    {
+      "name": "Perreault, Michaël",
+      "orcid": "https://orcid.org/0009-0003-0017-7658",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Kronig-Penney model",
+    "point interactions",
+    "spectral gaps",
+    "defect cluster",
+    "negative inertia",
+    "weighted path Laplacian",
+    "parity swapping",
+    "Lean 4"
+  ],
+  "language": "eng"
+}

@@ -1,0 +1,89 @@
+=== UNSABOTAGED CONTROL ===
+CASE post_astra_k2_below          m=1 K=2 c_m=[5.1158583656945228, 5.1158583656945229] status=CERTIFIED neg=1 expected=1
+CASE post_astra_k2_above          m=1 K=2 c_m=[5.1158583656945228, 5.1158583656945229] status=CERTIFIED neg=2 expected=2
+CASE post_astra_k4_m1             m=1 K=4 c_m=[5.3818580557496862, 5.3818580557496863] status=CERTIFIED neg=2 expected=2
+CASE post_astra_k4_m2             m=2 K=4 c_m=[14.0391627144089275, 14.0391627144089276] status=CERTIFIED neg=1 expected=1
+CASE post_astra_k5_m1             m=1 K=5 c_m=[7.2461785732524211, 7.2461785732524212] status=CERTIFIED neg=2 expected=2
+CASE post_astra_k5_m3             m=3 K=5 c_m=[46.8846744607114237, 46.8846744607114238] status=CERTIFIED neg=1 expected=1
+CASE zero_sum_dipole_k2_m1        m=1 K=2 c_m=[5.1158583656945228, 5.1158583656945229] status=CERTIFIED neg=1 expected=1
+CASE zero_sum_dipole_k2_m4        m=4 K=2 c_m=[42.4388078475704658, 42.4388078475704659] status=CERTIFIED neg=1 expected=1
+CASE zero_sum_quad_k4_m3          m=3 K=4 c_m=[32.3120027630084039, 32.3120027630084040] status=CERTIFIED neg=1 expected=1
+CASE pos_sum_escape_k3_m3         m=3 K=3 c_m=[46.8846744607114237, 46.8846744607114238] status=CERTIFIED neg=1 expected=1
+CASE pos_sum_escape_k3_m4         m=4 K=3 c_m=[81.4404280254914104, 81.4404280254914105] status=CERTIFIED neg=0 expected=0
+CASE strong_barrier_a10_m1        m=1 K=2 c_m=[4.7669872649623559, 4.7669872649623560] status=CERTIFIED neg=2 expected=2
+CASE k2_boundary_alpha4_d2_above  s=0 neg=1 (expect CERTIFIED, 1)
+CASE k2_boundary_alpha4_d2_below  s=0 neg=2 (expect CERTIFIED, 2)
+CASE k2_boundary_alpha4_d2_strad  s=1 neg=-1 (expect UNRESOLVED)
+CASE strong_barrier_3pi_overlap  m=1 K=2 c_m=[4.7123889803846898, 4.7123889803846899] neg=1 (expect 1)
+CASE strong_barrier_spacing      3pi=[2.703006630980] a10=[2.702387202682] (> pi/2)
+PRINT_REG neg_half=-0.5000000000000000 max64_ceil=18446744073709551616.0000000000000000 neg_max64_floor=-18446744073709551616.0000000000000000
+PASS: unsabotaged control passed (12/12)
+
+=== SABOTAGE MUTANT 1 (wrong expected inertia count) ===
+CASE post_astra_k2_below          m=1 K=2 c_m=[5.1158583656945228, 5.1158583656945229] status=CERTIFIED neg=1 expected=2
+CASE post_astra_k2_above          m=1 K=2 c_m=[5.1158583656945228, 5.1158583656945229] status=CERTIFIED neg=2 expected=2
+CASE post_astra_k4_m1             m=1 K=4 c_m=[5.3818580557496862, 5.3818580557496863] status=CERTIFIED neg=2 expected=2
+CASE post_astra_k4_m2             m=2 K=4 c_m=[14.0391627144089275, 14.0391627144089276] status=CERTIFIED neg=1 expected=1
+CASE post_astra_k5_m1             m=1 K=5 c_m=[7.2461785732524211, 7.2461785732524212] status=CERTIFIED neg=2 expected=2
+CASE post_astra_k5_m3             m=3 K=5 c_m=[46.8846744607114237, 46.8846744607114238] status=CERTIFIED neg=1 expected=1
+CASE zero_sum_dipole_k2_m1        m=1 K=2 c_m=[5.1158583656945228, 5.1158583656945229] status=CERTIFIED neg=1 expected=1
+CASE zero_sum_dipole_k2_m4        m=4 K=2 c_m=[42.4388078475704658, 42.4388078475704659] status=CERTIFIED neg=1 expected=1
+CASE zero_sum_quad_k4_m3          m=3 K=4 c_m=[32.3120027630084039, 32.3120027630084040] status=CERTIFIED neg=1 expected=1
+CASE pos_sum_escape_k3_m3         m=3 K=3 c_m=[46.8846744607114237, 46.8846744607114238] status=CERTIFIED neg=1 expected=1
+CASE pos_sum_escape_k3_m4         m=4 K=3 c_m=[81.4404280254914104, 81.4404280254914105] status=CERTIFIED neg=0 expected=0
+CASE strong_barrier_a10_m1        m=1 K=2 c_m=[4.7669872649623559, 4.7669872649623560] status=CERTIFIED neg=2 expected=2
+CASE k2_boundary_alpha4_d2_above  s=0 neg=1 (expect CERTIFIED, 1)
+CASE k2_boundary_alpha4_d2_below  s=0 neg=2 (expect CERTIFIED, 2)
+CASE k2_boundary_alpha4_d2_strad  s=1 neg=-1 (expect UNRESOLVED)
+CASE strong_barrier_3pi_overlap  m=1 K=2 c_m=[4.7123889803846898, 4.7123889803846899] neg=1 (expect 1)
+CASE strong_barrier_spacing      3pi=[2.703006630980] a10=[2.702387202682] (> pi/2)
+PRINT_REG neg_half=-0.5000000000000000 max64_ceil=18446744073709551616.0000000000000000 neg_max64_floor=-18446744073709551616.0000000000000000
+PASS: mutant 1 rejected as expected (rc=1)
+
+=== SABOTAGE MUTANT 2 (corrupted c_m shift -0.1) ===
+CASE post_astra_k2_below          m=1 K=2 c_m=[5.0158583656945228, 5.0158583656945229] status=CERTIFIED neg=2 expected=1
+CASE post_astra_k2_above          m=1 K=2 c_m=[5.0158583656945228, 5.0158583656945229] status=CERTIFIED neg=2 expected=2
+CASE post_astra_k4_m1             m=1 K=4 c_m=[5.2818580557496862, 5.2818580557496863] status=CERTIFIED neg=2 expected=2
+CASE post_astra_k4_m2             m=2 K=4 c_m=[13.9391627144089275, 13.9391627144089276] status=CERTIFIED neg=1 expected=1
+CASE post_astra_k5_m1             m=1 K=5 c_m=[7.1461785732524211, 7.1461785732524212] status=CERTIFIED neg=2 expected=2
+CASE post_astra_k5_m3             m=3 K=5 c_m=[46.7846744607114237, 46.7846744607114238] status=CERTIFIED neg=1 expected=1
+CASE zero_sum_dipole_k2_m1        m=1 K=2 c_m=[5.0158583656945228, 5.0158583656945229] status=CERTIFIED neg=1 expected=1
+CASE zero_sum_dipole_k2_m4        m=4 K=2 c_m=[42.3388078475704658, 42.3388078475704659] status=CERTIFIED neg=1 expected=1
+CASE zero_sum_quad_k4_m3          m=3 K=4 c_m=[32.2120027630084039, 32.2120027630084040] status=CERTIFIED neg=1 expected=1
+CASE pos_sum_escape_k3_m3         m=3 K=3 c_m=[46.7846744607114237, 46.7846744607114238] status=CERTIFIED neg=1 expected=1
+CASE pos_sum_escape_k3_m4         m=4 K=3 c_m=[81.3404280254914104, 81.3404280254914105] status=CERTIFIED neg=0 expected=0
+CASE strong_barrier_a10_m1        m=1 K=2 c_m=[4.6669872649623559, 4.6669872649623560] status=CERTIFIED neg=2 expected=2
+CASE k2_boundary_alpha4_d2_above  s=0 neg=1 (expect CERTIFIED, 1)
+CASE k2_boundary_alpha4_d2_below  s=0 neg=2 (expect CERTIFIED, 2)
+CASE k2_boundary_alpha4_d2_strad  s=1 neg=-1 (expect UNRESOLVED)
+CASE strong_barrier_3pi_overlap  m=1 K=2 c_m=[4.7123889803846898, 4.7123889803846899] neg=1 (expect 1)
+CASE strong_barrier_spacing      3pi=[2.703006630980] a10=[2.702387202682] (> pi/2)
+PRINT_REG neg_half=-0.5000000000000000 max64_ceil=18446744073709551616.0000000000000000 neg_max64_floor=-18446744073709551616.0000000000000000
+PASS: mutant 2 rejected as expected (rc=1)
+
+=== SABOTAGE MUTANT 3 (negated squared coupling in Sturm recurrence) ===
+CASE post_astra_k2_below          m=1 K=2 c_m=[5.1158583656945228, 5.1158583656945229] status=CERTIFIED neg=2 expected=1
+CASE post_astra_k2_above          m=1 K=2 c_m=[5.1158583656945228, 5.1158583656945229] status=CERTIFIED neg=2 expected=2
+CASE post_astra_k4_m1             m=1 K=4 c_m=[5.3818580557496862, 5.3818580557496863] status=CERTIFIED neg=0 expected=2
+CASE post_astra_k4_m2             m=2 K=4 c_m=[14.0391627144089275, 14.0391627144089276] status=CERTIFIED neg=0 expected=1
+CASE post_astra_k5_m1             m=1 K=5 c_m=[7.2461785732524211, 7.2461785732524212] status=CERTIFIED neg=0 expected=2
+CASE post_astra_k5_m3             m=3 K=5 c_m=[46.8846744607114237, 46.8846744607114238] status=CERTIFIED neg=0 expected=1
+CASE zero_sum_dipole_k2_m1        m=1 K=2 c_m=[5.1158583656945228, 5.1158583656945229] status=CERTIFIED neg=0 expected=1
+CASE zero_sum_dipole_k2_m4        m=4 K=2 c_m=[42.4388078475704658, 42.4388078475704659] status=CERTIFIED neg=0 expected=1
+CASE zero_sum_quad_k4_m3          m=3 K=4 c_m=[32.3120027630084039, 32.3120027630084040] status=CERTIFIED neg=0 expected=1
+CASE pos_sum_escape_k3_m3         m=3 K=3 c_m=[46.8846744607114237, 46.8846744607114238] status=CERTIFIED neg=0 expected=1
+CASE pos_sum_escape_k3_m4         m=4 K=3 c_m=[81.4404280254914104, 81.4404280254914105] status=CERTIFIED neg=0 expected=0
+CASE strong_barrier_a10_m1        m=1 K=2 c_m=[4.7669872649623559, 4.7669872649623560] status=CERTIFIED neg=2 expected=2
+CASE k2_boundary_alpha4_d2_above  s=0 neg=1 (expect CERTIFIED, 1)
+CASE k2_boundary_alpha4_d2_below  s=0 neg=2 (expect CERTIFIED, 2)
+CASE k2_boundary_alpha4_d2_strad  s=1 neg=-1 (expect UNRESOLVED)
+CASE strong_barrier_3pi_overlap  m=1 K=2 c_m=[4.7123889803846898, 4.7123889803846899] neg=1 (expect 1)
+CASE strong_barrier_spacing      3pi=[2.703006630980] a10=[2.702387202682] (> pi/2)
+PRINT_REG neg_half=-0.5000000000000000 max64_ceil=18446744073709551616.0000000000000000 neg_max64_floor=-18446744073709551616.0000000000000000
+PASS: mutant 3 rejected as expected (rc=1)
+
+SELFTEST PASS: control=0, mutant1!=0, mutant2!=0, mutant3!=0
+Compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+FMA=0 (objdump O0=0, O2=0)
+ZERO_LIBM=1
+-O0 == -O2 == UBSan (sha256=e05bc8dad80a9f0f2325042db8ae9151bc8d48a51d093bad1311a8139be2117f)

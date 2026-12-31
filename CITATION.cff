@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Signed finite-cluster inertia theorem for defect eigenvalues in every positive spectral gap of the one-dimensional Kronig-Penney comb"
+type: article
+authors:
+  - family-names: Perreault
+    given-names: Michaël
+    orcid: "https://orcid.org/0009-0003-0017-7658"
+    affiliation: Independent researcher
+date-released: 2026-12-30
+version: "1.0"
+repository-code: "https://github.com/mik-tf/kronig-penney-finite-cluster-signed-inertia-gaps"
+license: CC-BY-4.0
+keywords:
+  - Kronig-Penney model
+  - point interactions
+  - spectral gaps
+  - defect cluster
+  - negative inertia
+  - weighted path Laplacian
+  - parity swapping
+  - Lean 4

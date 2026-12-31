@@ -1,0 +1,31 @@
+=== 1. SYMPY EXACT ALGEBRAIC IDENTITIES ===
+SymPy K=4 inverse, h->0+ weighted path Laplacian limit, and c_m identity: EXACT ZERO RESIDUAL
+
+=== 2. 50-DIGIT MPMATH ROOT COUNTING VS NEGATIVE INERTIA ===
+  post_astra_k2_1     : alpha=4.0, m=1, c_m=5.115858366, n_-=1, roots=[3.735994144]
+  post_astra_k2_2     : alpha=4.0, m=1, c_m=5.115858366, n_-=2, roots=[3.727186784, 4.057293015]
+  post_astra_k4_m1    : alpha=3.5, m=1, c_m=5.381858056, n_-=2, roots=[3.802880402, 3.965459641]
+  post_astra_k4_m2    : alpha=3.5, m=2, c_m=14.03916271, n_-=1, roots=[6.729731444]
+  post_astra_k5_m1    : alpha=2.0, m=1, c_m=7.246178573, n_-=2, roots=[3.325533786, 3.431887964]
+  post_astra_k5_m3    : alpha=2.0, m=3, c_m=46.88467446, n_-=1, roots=[9.58036044]
+  zero_sum_dipole_m1  : alpha=4.0, m=1, c_m=5.115858366, n_-=1, roots=[4.057496504]
+  zero_sum_dipole_m4  : alpha=4.0, m=4, c_m=42.43880785, n_-=1, roots=[12.87459634]
+  zero_sum_quad_m1    : alpha=3.0, m=1, c_m=5.766793483, n_-=1, roots=[3.839724016]
+  zero_sum_quad_m3    : alpha=3.0, m=3, c_m=32.31200276, n_-=1, roots=[9.730391582]
+  pos_sum_escape_m1   : alpha=2.0, m=1, c_m=7.246178573, n_-=1, roots=[3.458286944]
+  pos_sum_escape_m3   : alpha=2.0, m=3, c_m=46.88467446, n_-=1, roots=[9.631496958]
+  pos_sum_escape_m4   : alpha=2.0, m=4, c_m=81.44042803, n_-=0, roots=[]
+  strong_3pi_m1       : alpha=9.4247779607693797153879301498385086525915081981253, m=1, c_m=4.71238898, n_-=1, roots=[4.602505042]
+  strong_10_m1        : alpha=10.0, m=1, c_m=4.766987265, n_-=2, roots=[3.910223725, 4.746781264]
+
+=== 3. K=2 PARITY-SWAPPING & BOUNDARY CHECKS ===
+  alpha=4.0, d=2, m=1, md%2=0, beta=-5.1: c_m=5.115858366, n_-=1, phys_parities=[1]
+  alpha=4.0, d=2, m=1, md%2=0, beta=-5.2: c_m=5.115858366, n_-=2, phys_parities=[1, -1]
+  alpha=4.0, d=1, m=1, md%2=1, beta=-11.0: c_m=5.115858366, n_-=2, phys_parities=[-1, 1]
+  alpha=4.0, d=3, m=1, md%2=1, beta=-4.0: c_m=5.115858366, n_-=2, phys_parities=[-1, 1]
+  alpha=4.0, d=2, m=2, md%2=0, beta=-15.0: c_m=12.73486183, n_-=2, phys_parities=[1, -1]
+  K=2 near-threshold check alpha=4, d=2, m=1, beta=-2*c_1/d=-5.11585836569: open-gap modes at k_high - 1e-12 = 1
+  Strong-barrier width & spacing alpha=3*pi: t_1=1.570796326795, k_high^(2)-k_high^(1)=2.70300663098 (> pi/2)
+  Strong-barrier width & spacing alpha=10.0: t_1=1.619696315757, k_high^(2)-k_high^(1)=2.702387202683 (> pi/2)
+
+ALL PYTHON CHECKS PASS

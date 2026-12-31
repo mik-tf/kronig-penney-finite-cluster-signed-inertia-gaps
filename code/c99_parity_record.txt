@@ -1,0 +1,4 @@
+FMA=0
+ZERO_LIBM=1
+-O0 == -O2 == UBSan (sha256=e05bc8dad80a9f0f2325042db8ae9151bc8d48a51d093bad1311a8139be2117f)
+Archived full compiler transcripts: results/c99_gcc15.txt (GCC 15.2.0) and results/c99_gcc13.txt (GCC 13.3.0), plus standalone UBSan+ASan run matching the same digest.

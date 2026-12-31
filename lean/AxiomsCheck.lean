@@ -1,0 +1,9 @@
+import KPClusterInertia
+
+#print axioms KPClusterInertia.exp_kernel_tridiagonal_inverse
+#print axioms KPClusterInertia.gap_stiffness_identity
+#print axioms KPClusterInertia.limit_weighted_path_laplacian
+#print axioms KPClusterInertia.k2_exact_inertia_classification
+#print axioms KPClusterInertia.negative_sum_survival
+#print axioms KPClusterInertia.zero_sum_survival_theorem
+#print axioms KPClusterInertia.positive_sum_high_gap_vanishing

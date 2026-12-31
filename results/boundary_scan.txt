@@ -1,0 +1,28 @@
+# Adversarial Boundary-Hypothesis Scan (MT-425)
+
+Paper: kronig-penney-finite-cluster-signed-inertia-gaps
+Date: 2026-12-30
+Status: PASS
+
+## Checked Theorem and Corollary Hypothesis Boundaries
+
+1. **Background coupling $\alpha > 0$ (`Theorem 1.1`):**
+   - For the repulsive comb, when $\alpha \to 0^+$, the positive spectral gaps close ($k_{\mathrm{high}}^{(m)} \to m\pi^+$) and $c_m = (k_{\mathrm{high}}^{(m)})^2/\alpha + \alpha/4 \to +\infty$.
+   - Strong-coupling barrier regime: for $\alpha = 3\pi$, $k_{\mathrm{high}}^{(1)} = 3\pi/2$ ($t_1 = \pi/2$ exactly); for $\alpha = 10$, $t_1 = k_{\mathrm{high}}^{(1)} - \pi \approx 1.619696 > \pi/2$. In `code/verify.py`, both $\alpha = 3\pi$ (`strong_3pi_m1`) and $\alpha = 10$ (`strong_10_m1`) are checked along with explicit `t_1 >= pi/2` width and `k_high^(2) - k_high^(1) > pi/2` spacing assertions; in `code/certify_kp_inertia.c`, `strong_barrier_a10_m1` certifies $\alpha = 10$, `strong_barrier_3pi_overlap` tests the $\pi/2$ overlap enclosure at $\alpha = 3\pi$, and `strong_barrier_spacing` certifies $k_{\mathrm{high}}^{(2)} - k_{\mathrm{high}}^{(1)} > \pi/2$ for both $\alpha = 3\pi$ and $\alpha = 10$. Consecutive gap-edge spacing $k_{\mathrm{high}}^{(m+1)} - k_{\mathrm{high}}^{(m)} > \pi/2$ is proved analytically in Lemma 2.1.
+   - Every theorem requires $\alpha > 0$; no claim is made for $\alpha \le 0$.
+
+2. **Cluster size $K \ge 1$ and ordering $n_1 < n_2 < \dots < n_K$ (`Theorem 1.1`, `Theorem 1.2`):**
+   - Single-site boundary $K = 1$: $L = (0)$, $M_m = (\beta_1)$. Negative inertia is $1$ iff $\beta_1 < 0$ and $0$ iff $\beta_1 \ge 0$, matching [AGHH05, Ch. III.2.6, Theorem 2.6.4] and Theorem 1.1.
+   - Coincident sites ($n_{i+1} = n_i$) are excluded by strict ordering $n_1 < \dots < n_K$ (coincident deltas merge into a single strength $\beta_i + \beta_{i+1}$). Verified in Lean 4 (`KPClusterInertia`) via `StrictMono s` (`1 - \rho_i^2 > 0`).
+
+3. **Open-gap boundary zeros $\det(M_m) = 0$ (`Theorem 1.1`):**
+   - At exact threshold $\beta = -2 c_m / d$ for $K = 2$ ($\alpha = 4, d = 2, m = 1$, $\beta = -c_1 \approx -5.11585836569$), $\lambda_2(M_1) = 0$ sits at the upper gap edge $k_{\mathrm{high}}^{(1)}$ and corresponds to a bounded non-$L^2$ threshold state rather than an open-gap eigenvalue.
+   - Exact threshold equality is proved analytically in Section 3.1 (`k2_exact_inertia_classification` in Lean 4 exhibits the zero-form vector `v = ![1, -1]` and proves negative subspaces have dimension at most $1$ when $\beta = -2c/d$).
+   - Numerically, `code/verify.py` checks one negative eigenvalue at $k_{\mathrm{high}}^{(1)} - 10^{-12}$, while `code/certify_kp_inertia.c` certifies both sides using offsets from the `Q96.96` upper-edge enclosure endpoints (`-c_1.lo + 2^-96` giving `neg=1` and `-c_1.hi - 10^-12` giving `neg=2`) and returns `STURM_UNRESOLVED` on the midpoint interval straddling `-c_1` (without numerically certifying exact equality).
+
+4. **Gap $m = 0$ excluded (`Theorem 1.1`, `Theorem 1.2`):**
+   - Only positive spectral gaps $m \ge 1$ ($E \in (m^2\pi^2, (k_{\mathrm{high}}^{(m)})^2)$) are claimed; the bottom semi-infinite gap below the lowest Bloch band edge is excluded from Theorems 1.1 and 1.2.
+
+5. **Zero-sum dipole and positive-sum escape boundaries (`Theorem 1.2`):**
+   - Zero cluster $\beta \equiv 0$ gives $N_m = 0$ for all $m \ge 1$; nonzero zero-sum $\sum \beta_i = 0$ with $\beta \ne 0$ forces $N_m \ge 1$ for every $m \ge 1$ (`zero_sum_survival_theorem` in Lean 4 proves existence of a negative quadratic-form witness; verified at $m = 1, 3, 4$ in `code/verify.py` and `code/certify_kp_inertia.c`).
+   - Positive-sum $\sum \beta_i > 0$ escapes to $N_m = 0$ (`positive_sum_high_gap_vanishing` in Lean 4 proves an existential cutoff $C$, while Section 3.2 proves the explicit $m$-index threshold via $C_{\max}$; verified at $\alpha = 2, \{0,1,3\}, \beta = (-10, 11, 1)$ transitioning from $N_3 = 1$ to $N_4 = 0$).

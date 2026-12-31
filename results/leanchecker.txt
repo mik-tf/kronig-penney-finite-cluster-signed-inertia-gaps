@@ -1,0 +1,4 @@
+leanchecker Defs OK
+leanchecker KernelInverse OK
+leanchecker PathLimit OK
+leanchecker ClusterInertia OK
