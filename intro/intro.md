@@ -2,7 +2,7 @@
 title: "How Atomic Impurities Trap Quantum Waves Inside Every Crystal Band Gap"
 author: "Michaël Perreault"
 description: "A plain-English companion to the signed finite-cluster inertia theorem for defect bound states in every positive spectral gap of the one-dimensional Kronig-Penney crystal lattice."
-date: "2026-12-30"
+date: "2026-12-31"
 format: "article"
 toc: false
 mainfont: "Latin Modern Roman"
@@ -29,7 +29,7 @@ Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
 **Keywords.** Kronig-Penney model, crystal band gaps, impurity bound states, negative inertia, weighted path Laplacian, dipole trapping.
 
-*Version 1.0, 2026-12-30. Preprint. CC BY 4.0.*
+*Version 1.0.1, 2026-12-31. DOI: [10.5281/zenodo.25837421](https://doi.org/10.5281/zenodo.25837421). Preprint. CC BY 4.0.*
 
 In a perfectly periodic crystal, a quantum particle such as an electron moves freely only within certain allowed energy bands, while forbidden energy intervals known as band gaps block propagation completely. When a few foreign atoms disturb the crystal at discrete lattice sites, localized wavefunctions can become pinned inside those forbidden gaps. Whether a cluster of attractive and repulsive impurities creates zero, one, or several bound states in a given band gap depends subtly on the gap index, the spacings between impurities, and the signs of their couplings.
 

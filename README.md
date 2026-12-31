@@ -2,9 +2,11 @@
 
 Michaël Perreault (ORCID 0009-0003-0017-7658), Independent researcher
 
-Version 1.0, 2026-12-30.
+Version 1.0.1, 2026-12-31.
 
-(DOI to be added)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25837421.svg)](https://doi.org/10.5281/zenodo.25837421)
+
+(DOI: [10.5281/zenodo.25837421](https://doi.org/10.5281/zenodo.25837421))
 
 An exact spectral-counting theorem, two-site parity-swapping classification, and high-gap dipole survival dichotomy for the one-dimensional repulsive Kronig-Penney comb (`alpha > 0`) perturbed by an arbitrary finite ordered integer cluster `{n_1 < n_2 < ... < n_K}` of signed delta defects with strengths `beta_1, ..., beta_K` in `R`.
 
